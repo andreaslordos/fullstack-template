@@ -25,22 +25,20 @@ A modern fullstack starter template with Next.js 16 and FastAPI.
 ### Backend Setup
 
 ```bash
-cd backend
-
-# Create virtual environment
+# Create virtual environment (at project root)
 python -m venv .venv
 
 # Activate virtual environment
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
 # Install dependencies
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 
 # Copy environment variables
-cp .env.example .env
+cp backend/.env.example backend/.env
 
 # Run the server
-uvicorn main:app --reload
+uvicorn backend.main:app --reload
 ```
 
 The API will be available at `http://localhost:8000`
@@ -66,6 +64,7 @@ The app will be available at `http://localhost:3000`
 
 ```
 .
+├── .venv/                   # Python virtual environment (at root)
 ├── backend/
 │   ├── main.py              # FastAPI application
 │   ├── requirements.txt     # Python dependencies
@@ -91,8 +90,8 @@ The app will be available at `http://localhost:3000`
 Open two terminal windows:
 
 ```bash
-# Terminal 1 - Backend
-cd backend && source .venv/bin/activate && uvicorn main:app --reload
+# Terminal 1 - Backend (from project root)
+source .venv/bin/activate && uvicorn backend.main:app --reload
 
 # Terminal 2 - Frontend
 cd frontend && npm run dev
